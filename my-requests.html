@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f6e9">
+    <title>My Pickup Requests | EcoNex</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-page econex-redesign requests-redesign">
+
+    <!-- Header -->
+    <header class="dashboard-header">
+
+        <a class="econex-brand" href="dashboard.html">
+            <span class="brand-mark">🌿</span>
+            <span class="brand-copy">
+                <strong>EcoNex</strong>
+                <small>Small actions. Greener places.</small>
+            </span>
+        </a>
+
+        <nav class="econex-nav" aria-label="Main navigation">
+            <a class="active" href="dashboard.html">Dashboard</a>
+            <a href="pickup.html">Request Pickup</a>
+            <a href="my-requests.html">My Requests</a>
+            <a href="report.html">Report Dumping</a>
+            <button id="logoutBtn" type="button">Logout</button>
+        </nav>
+
+    <div class="econex-social-links" data-social-links aria-label="EcoNex social media"></div>
+    </header>
+
+    <main class="requests-main">
+
+        <!-- Hero -->
+        <section class="requests-hero">
+
+            <div class="requests-hero-copy">
+                <span class="eyebrow">YOUR COLLECTION JOURNEY</span>
+
+                <h1>Every request<br>moves us towards a <em>cleaner place.</em></h1>
+
+                <p>
+                    Keep track of your waste collection requests,
+                    check their latest status and stay updated.
+                </p>
+
+                <a href="pickup.html" class="requests-hero-button">
+                    + Create a new request
+                </a>
+            </div>
+
+            <div class="requests-hero-image"
+                 role="img"
+                 aria-label="Beautiful green forest landscape">
+                <div class="requests-image-note">
+                    <span>CARE FOR YOUR COMMUNITY</span>
+                    <strong>One step<br>at a time.</strong>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Requests section -->
+        <section class="requests-content">
+
+            <div class="requests-title-row">
+                <div>
+                    <span class="eyebrow">YOUR ACTIVITY</span>
+                    <h2>My Pickup <em>Requests</em></h2>
+                    <p>All your submitted waste collection requests in one place.</p>
+                </div>
+
+                <a href="pickup.html" class="requests-new-link">
+                    <span>＋</span> New Request
+                </a>
+            </div>
+
+            <!-- Firebase request cards are rendered here -->
+            <section id="requestsContainer" aria-live="polite">
+                <p class="empty-message">
+                    <span class="requests-loading-icon">♻</span>
+                    Loading your pickup requests...
+                </p>
+            </section>
+
+            <!-- Bottom actions -->
+            <div class="requests-page-actions">
+                <a href="dashboard.html" class="requests-secondary-button">
+                    ← Back to Dashboard
+                </a>
+
+                <button id="logoutBtnBottom" type="button">
+                    Logout
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="econex-footer">
+
+        <div class="footer-brand">
+            <span>🌿</span>
+            <strong>EcoNex</strong>
+            <p>Cleaner streets. Smarter communities.</p>
+        </div>
+
+        <div class="footer-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="pickup.html">Request Pickup</a>
+            <a href="report.html">Report Dumping</a>
+            <a href="index.html">Home</a>
+        </div>
+
+        <p class="footer-copy">
+            © 2026 EcoNex. Small actions can make a greener tomorrow.
+        </p>
+
+    <div class="econex-social-links footer-social-links" data-social-links aria-label="EcoNex social media"></div>
+        </footer>
+
+    <!-- Existing Firebase request-loading logic -->
+    <script type="module" src="js/my-requests.js"></script>
+
+    <!-- Logout -->
+    <script type="module">
+        import { auth } from "./js/firebase-config.js";
+        import { signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+        async function logout() {
+            try {
+                await signOut(auth);
+                window.location.href = "login.html";
+            } catch (error) {
+                console.error("Logout error:", error);
+                alert("Unable to logout. Please try again.");
+            }
+        }
+
+        document.getElementById("logoutBtn").addEventListener("click", logout);
+        document.getElementById("logoutBtnBottom").addEventListener("click", logout);
+    </script>
+
+<script src="js/social-links.js"></script>
+</body>
+</html>

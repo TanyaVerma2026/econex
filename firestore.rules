@@ -1,0 +1,276 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid == "Wxv6OwW2YpNMlgEAkSq4cI9kDEn1";
+    }
+
+    function isVerifiedUser() {
+      return request.auth != null
+        && (isAdmin() || request.auth.token.email_verified == true);
+    }
+
+    function isActiveCollector(uid) {
+      return exists(/databases/$(database)/documents/users/$(uid))
+        && get(/databases/$(database)/documents/users/$(uid)).data.role == "collector"
+        && get(/databases/$(database)/documents/users/$(uid)).data.get("active", true) == true;
+    }
+
+    function isCollector() {
+      return isVerifiedUser() && isActiveCollector(request.auth.uid);
+    }
+
+    function isValidCollector(uid) {
+      return uid is string && isActiveCollector(uid);
+    }
+
+    // USER PROFILES
+    match /users/{userId} {
+      // A new resident profile may be created before email verification.
+      // This is the only protected-collection exception needed for the verification flow.
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasAll(["uid", "name", "email", "role", "createdAt"])
+        && request.resource.data.keys().hasOnly(["uid", "name", "email", "role", "createdAt"])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.role == "resident"
+        && request.resource.data.name is string
+        && request.resource.data.email is string
+        && request.resource.data.createdAt == request.time;
+
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasAll(["uid", "name", "email", "role", "active", "createdAt"])
+        && request.resource.data.keys().hasOnly(["uid", "name", "email", "role", "active", "createdAt"])
+        && request.resource.data.uid == userId
+        && request.resource.data.role == "collector"
+        && request.resource.data.name is string
+        && request.resource.data.email is string
+        && request.resource.data.active == true
+        && request.resource.data.createdAt == request.time;
+
+      allow read: if request.auth != null
+        && (request.auth.uid == userId || isAdmin());
+
+      allow update: if isAdmin()
+        && resource.data.role == "collector"
+        && request.resource.data.role == "collector"
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["active"])
+        && request.resource.data.active is bool;
+
+      allow delete: if false;
+    }
+
+    // WASTE PICKUP REQUESTS
+    match /pickupRequests/{requestId} {
+      allow create: if isVerifiedUser()
+        && request.resource.data.keys().hasAll([
+          "userId", "address", "wasteType", "description",
+          "pickupDate", "status", "assignedTo", "createdAt"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "userId", "address", "wasteType", "description",
+          "pickupDate", "status", "assignedTo", "createdAt",
+          "latitude", "longitude"
+        ])
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.address is string
+        && request.resource.data.wasteType is string
+        && request.resource.data.description is string
+        && request.resource.data.pickupDate is string
+        && request.resource.data.status == "pending"
+        && request.resource.data.assignedTo == null
+        && request.resource.data.createdAt == request.time
+        && (!("latitude" in request.resource.data) || request.resource.data.latitude is number)
+        && (!("longitude" in request.resource.data) || request.resource.data.longitude is number);
+
+      // Admin-created task from a verified dumping report.
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasAll([
+          "userId", "address", "wasteType", "description", "pickupDate",
+          "status", "assignedTo", "assignedCollectorName", "createdAt", "sourceReportId"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "userId", "address", "wasteType", "description", "pickupDate",
+          "status", "assignedTo", "assignedCollectorName", "createdAt",
+          "sourceReportId", "latitude", "longitude"
+        ])
+        && request.resource.data.userId is string
+        && request.resource.data.address is string
+        && request.resource.data.wasteType is string
+        && request.resource.data.description is string
+        && request.resource.data.pickupDate is string
+        && request.resource.data.status == "assigned"
+        && isValidCollector(request.resource.data.assignedTo)
+        && request.resource.data.assignedCollectorName is string
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.sourceReportId is string
+        && (!("latitude" in request.resource.data) || request.resource.data.latitude is number)
+        && (!("longitude" in request.resource.data) || request.resource.data.longitude is number)
+        && get(/databases/$(database)/documents/dumpingReports/$(request.resource.data.sourceReportId)).data.verificationStatus == "verified";
+
+      allow read: if isVerifiedUser()
+        && (resource.data.userId == request.auth.uid
+          || isAdmin()
+          || (isCollector() && resource.data.assignedTo == request.auth.uid));
+
+      // Admin assignment, reassignment and status changes.
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(["assignedTo", "assignedCollectorName", "status", "collectedAt"])
+        && (
+          (request.resource.data.status == "pending" && request.resource.data.assignedTo == null)
+          || (request.resource.data.status in ["assigned", "in_progress", "collected"]
+            && isValidCollector(request.resource.data.assignedTo))
+        )
+        && (!("assignedCollectorName" in request.resource.data)
+          || request.resource.data.assignedCollectorName is string)
+        && (
+          request.resource.data.status != "collected"
+          || request.resource.data.collectedAt == request.time
+          || (resource.data.status == "collected"
+            && !("collectedAt" in resource.data)
+            && !("collectedAt" in request.resource.data)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["assignedCollectorName"]))
+        );
+
+      // Assigned active collector can progress their own task.
+      allow update: if isCollector()
+        && resource.data.assignedTo == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(["status", "collectedAt"])
+        && (
+          (resource.data.status == "assigned"
+            && request.resource.data.status == "in_progress"
+            && !("collectedAt" in request.resource.data))
+          || (resource.data.status == "in_progress"
+            && request.resource.data.status == "collected"
+            && request.resource.data.collectedAt == request.time)
+        );
+
+      allow delete: if false;
+    }
+
+    // DUMPING REPORTS
+    match /dumpingReports/{reportId} {
+      allow create: if isVerifiedUser()
+        && request.resource.data.keys().hasAll([
+          "userId", "location", "wasteCategory", "description",
+          "imageUrl", "verificationStatus", "createdAt", "pickupDate"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "userId", "location", "wasteCategory", "description",
+          "imageUrl", "verificationStatus", "createdAt", "pickupDate",
+          "latitude", "longitude"
+        ])
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.location is string
+        && request.resource.data.wasteCategory is string
+        && request.resource.data.description is string
+        && request.resource.data.imageUrl == ""
+        && request.resource.data.verificationStatus == "pending"
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.pickupDate is string
+        && (!("latitude" in request.resource.data) || request.resource.data.latitude is number)
+        && (!("longitude" in request.resource.data) || request.resource.data.longitude is number);
+
+      allow read: if isVerifiedUser()
+        && (resource.data.userId == request.auth.uid || isAdmin());
+
+      // Admin verifies/rejects pending reports.
+      allow update: if isAdmin()
+        && resource.data.verificationStatus == "pending"
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["verificationStatus"])
+        && request.resource.data.verificationStatus in ["verified", "rejected"];
+
+      // Admin assigns an active collector to a verified report.
+      allow update: if isAdmin()
+        && resource.data.verificationStatus == "verified"
+        && !("assignedTo" in resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(["assignedTo", "assignedCollectorName", "collectionStatus"])
+        && isValidCollector(request.resource.data.assignedTo)
+        && request.resource.data.assignedCollectorName is string
+        && request.resource.data.collectionStatus == "assigned";
+
+      // Admin may backfill the display-name snapshot for older assigned reports.
+      allow update: if isAdmin()
+        && resource.data.verificationStatus == "verified"
+        && resource.data.assignedTo is string
+        && !("assignedCollectorName" in resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["assignedCollectorName"])
+        && request.resource.data.assignedCollectorName is string;
+
+      // Assigned active collector marks the original report collected.
+      allow update: if isCollector()
+        && resource.data.verificationStatus == "verified"
+        && resource.data.assignedTo == request.auth.uid
+        && resource.data.collectionStatus == "assigned"
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(["collectionStatus", "collectedAt"])
+        && request.resource.data.collectionStatus == "collected"
+        && request.resource.data.collectedAt == request.time;
+
+      // Admin may mark the one-time points award as complete after collection.
+      allow update: if isAdmin()
+        && resource.data.verificationStatus == "verified"
+        && resource.data.collectionStatus == "collected"
+        && resource.data.get("pointsAwarded", false) == false
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["pointsAwarded"])
+        && request.resource.data.pointsAwarded == true;
+
+      allow delete: if false;
+    }
+
+    // ONE-TIME ADMIN-AWARDED ECOPOINTS LEDGER
+    match /pointsLedger/{entryId} {
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasAll(["userId", "reportId", "points", "reason", "createdAt"])
+        && request.resource.data.keys().hasOnly(["userId", "reportId", "points", "reason", "createdAt"])
+        && request.resource.data.reportId is string
+        && entryId == "report_" + request.resource.data.reportId
+        && request.resource.data.points == 20
+        && request.resource.data.reason == "Verified dumping report collected"
+        && request.resource.data.createdAt == request.time
+        && exists(/databases/$(database)/documents/dumpingReports/$(request.resource.data.reportId))
+        && get(/databases/$(database)/documents/dumpingReports/$(request.resource.data.reportId)).data.userId == request.resource.data.userId
+        && get(/databases/$(database)/documents/dumpingReports/$(request.resource.data.reportId)).data.verificationStatus == "verified"
+        && get(/databases/$(database)/documents/dumpingReports/$(request.resource.data.reportId)).data.collectionStatus == "collected";
+
+      allow read: if isVerifiedUser()
+        && (resource.data.userId == request.auth.uid || isAdmin());
+      allow update, delete: if false;
+    }
+
+    // PUBLIC FEEDBACK SUBMISSIONS
+    match /feedback/{feedbackId} {
+      allow create: if request.resource.data.keys().hasAll([
+          "name", "email", "message", "status", "createdAt"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "name", "email", "message", "status", "createdAt"
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.email is string
+        && request.resource.data.email.size() >= 5
+        && request.resource.data.email.size() <= 254
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 5
+        && request.resource.data.message.size() <= 1000
+        && request.resource.data.status == "new"
+        && request.resource.data.createdAt == request.time;
+
+      allow read: if isAdmin();
+      allow update: if isAdmin()
+        && resource.data.status == "new"
+        && request.resource.data.status == "reviewed"
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status"]);
+      allow delete: if false;
+    }
+  }
+}

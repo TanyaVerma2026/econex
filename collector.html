@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EcoNex | Collector Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-page econex-redesign collector-redesign">
+
+    <!-- Navigation -->
+    <header class="dashboard-header">
+
+        <a href="collector.html" class="econex-brand">
+            <span class="brand-icon">🌱</span>
+            <span>EcoNex</span>
+        </a>
+
+        <nav class="econex-nav">
+            <a href="collector.html" class="active">My Dashboard</a>
+            <button id="logoutBtn" type="button">Logout</button>
+        </nav>
+
+    <div class="econex-social-links" data-social-links aria-label="EcoNex social media"></div>
+    </header>
+
+
+    <main class="collector-main">
+
+        <!-- Welcome Hero -->
+        <section class="collector-hero">
+
+            <div class="collector-hero-content">
+
+                <span class="collector-eyebrow">
+                    COLLECTION OPERATIONS
+                </span>
+
+                <h1>
+                    Every pickup<br>
+                    <span>makes a difference.</span>
+                </h1>
+
+                <p id="collectorWelcome">
+                    Welcome, Collector!
+                </p>
+
+                <div class="collector-hero-note">
+                    <span>♻️</span>
+                    <span>Thank you for keeping our communities cleaner.</span>
+                </div>
+
+            </div>
+
+            <div class="collector-hero-image">
+                <img
+                    src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15a?auto=format&fit=crop&w=1000&q=85"
+                    alt="Sustainable waste collection and recycling">
+            </div>
+
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="collector-overview">
+
+            <div class="collector-section-heading">
+                <div>
+                    <span class="collector-section-label">YOUR WORK OVERVIEW</span>
+                    <h2>Pickup Activity</h2>
+                    <p>Keep track of your assigned collection requests.</p>
+                </div>
+            </div>
+
+
+            <div class="collector-stats">
+
+                <div class="collector-stat assigned-stat">
+                    <div class="collector-stat-top">
+                        <span class="collector-stat-icon">📋</span>
+                        <span class="collector-stat-label">TOTAL ASSIGNED</span>
+                    </div>
+
+                    <h3 id="assignedCount">0</h3>
+                    <p>Assigned Requests</p>
+                </div>
+
+
+                <div class="collector-stat progress-stat">
+                    <div class="collector-stat-top">
+                        <span class="collector-stat-icon">🚛</span>
+                        <span class="collector-stat-label">CURRENTLY ACTIVE</span>
+                    </div>
+
+                    <h3 id="progressCount">0</h3>
+                    <p>In Progress</p>
+                </div>
+
+
+                <div class="collector-stat completed-stat">
+                    <div class="collector-stat-top">
+                        <span class="collector-stat-icon">🌿</span>
+                        <span class="collector-stat-label">SUCCESSFULLY DONE</span>
+                    </div>
+
+                    <h3 id="completedCount">0</h3>
+                    <p>Collected</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Assigned Requests -->
+        <section class="collector-requests-section">
+
+            <div class="collector-requests-heading">
+                <div>
+                    <span class="collector-section-label">YOUR COLLECTION TASKS</span>
+                    <h2>My Assigned Pickup Requests</h2>
+                    <p>
+                        Review pickup details and update the collection status
+                        as you complete each task.
+                    </p>
+                </div>
+
+                <span class="collector-live-label">
+                    <span></span> Request Dashboard
+                </span>
+            </div>
+
+
+            <!-- JavaScript inserts pickup cards here -->
+            <div id="collectorMessage" class="collector-message">
+                🌿 Loading your requests...
+            </div>
+
+            <section id="pickupList" class="pickup-list"></section>
+
+        </section>
+
+
+        <!-- Reminder -->
+        <section class="collector-reminder">
+
+            <span class="collector-reminder-icon">🌱</span>
+
+            <div>
+                <h3>Responsible collection starts with you.</h3>
+                <p>
+                    Please update each request accurately after completing
+                    the relevant collection activity.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="collector-footer">
+
+        <div>
+            <h3>🌱 EcoNex</h3>
+            <p>Cleaner Streets. Smarter Communities.</p>
+        </div>
+
+        <p>© 2026 EcoNex. All rights reserved.</p>
+
+    <div class="econex-social-links footer-social-links" data-social-links aria-label="EcoNex social media"></div>
+        </footer>
+
+
+    <script type="module" src="js/collector.js"></script>
+
+<script src="js/social-links.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Reports | EcoNex</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-page econex-redesign reports-redesign">
+
+    <!-- Navigation -->
+    <header class="dashboard-header">
+
+        <a href="dashboard.html" class="econex-brand">
+            <span class="brand-icon">🌱</span>
+            <span>EcoNex</span>
+        </a>
+
+        <nav class="econex-nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="pickup.html">Request Pickup</a>
+            <a href="my-requests.html">My Requests</a>
+            <a href="report.html">Report Dumping</a>
+            <a href="my-reports.html" class="active">My Reports</a>
+            <button id="logoutBtn" type="button">Logout</button>
+        </nav>
+
+    <div class="econex-social-links" data-social-links aria-label="EcoNex social media"></div>
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="reports-main">
+
+        <!-- Hero Section -->
+        <section class="reports-hero">
+
+            <div class="reports-hero-content">
+
+                <span class="reports-eyebrow">
+                    YOUR COMMUNITY CONTRIBUTION
+                </span>
+
+                <h1>
+                    Every report<br>
+                    <span>starts a conversation.</span>
+                </h1>
+
+                <p>
+                    Keep track of the dumping issues you've reported.
+                    Follow their review status and stay involved in
+                    building a cleaner neighbourhood.
+                </p>
+
+                <a href="report.html" class="reports-new-button">
+                    + Submit a New Report
+                </a>
+
+            </div>
+
+            <div class="reports-hero-image">
+                <img
+                    src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1000&q=85"
+                    alt="Green sustainable environment">
+            </div>
+
+        </section>
+
+
+        <!-- Reports Section -->
+        <section class="reports-content">
+
+            <div class="reports-section-heading">
+                <div>
+                    <span class="reports-section-label">YOUR ACTIVITY</span>
+                    <h2>My Submitted Reports</h2>
+                    <p>
+                        View the reports you've shared with EcoNex.
+                    </p>
+                </div>
+
+                <a href="report.html" class="reports-text-link">
+                    Report an issue →
+                </a>
+            </div>
+
+
+            <!-- JavaScript inserts report cards here -->
+            <div id="reportsContainer">
+
+                <div class="loading-message">
+                    <span>🌿</span>
+                    <p>Loading your reports...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Bottom Information -->
+        <section class="reports-reminder">
+
+            <div class="reminder-icon">🌱</div>
+
+            <div>
+                <h3>Small actions create cleaner communities.</h3>
+                <p>
+                    Continue reporting improper waste disposal and
+                    help bring attention to local environmental issues.
+                </p>
+            </div>
+
+            <a href="report.html">Submit Report →</a>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="reports-footer">
+
+        <div>
+            <h3>🌱 EcoNex</h3>
+            <p>Cleaner Streets. Smarter Communities.</p>
+        </div>
+
+        <p>© 2026 EcoNex. All rights reserved.</p>
+
+    <div class="econex-social-links footer-social-links" data-social-links aria-label="EcoNex social media"></div>
+        </footer>
+
+
+    <script type="module" src="js/my-reports.js"></script>
+
+<script src="js/social-links.js"></script>
+</body>
+</html>

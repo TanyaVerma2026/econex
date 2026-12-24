@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login to your EcoNex account.">
+    <title>Login | EcoNex</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="econex-redesign auth-redesign login-redesign">
+
+    <header class="auth-navbar">
+        <a href="index.html" class="auth-brand">
+            <span>🌿</span> EcoNex<span class="auth-brand-dot">.</span>
+        </a>
+
+        <a href="index.html" class="auth-home-link">← Back to Home</a>
+    <div class="econex-social-links" data-social-links aria-label="EcoNex social media"></div>
+    </header>
+
+    <main class="auth-main">
+
+        <section class="auth-card">
+
+            <div class="auth-card-decoration">🌱</div>
+
+            <div class="auth-icon">🌿</div>
+
+            <span class="auth-eyebrow">WELCOME BACK</span>
+
+            <h1>Good to see<br><span>you again.</span></h1>
+
+            <p class="auth-subtitle">
+                Login to continue your EcoNex journey and
+                help build cleaner communities.
+            </p>
+
+            <form id="loginForm" class="auth-form">
+
+                <label for="loginEmail">Email Address</label>
+
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="loginPassword">Password</label>
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <div class="auth-forgot-row">
+                    <a href="forgot-password.html">Forgot Password?</a>
+                </div>
+
+                <button type="submit">Login to EcoNex →</button>
+                <button type="button" class="google-auth-button" data-google-signin>
+                    <span aria-hidden="true">G</span> Continue with Google
+                </button>
+
+                <p id="loginMessage" class="auth-message" aria-live="polite"></p>
+
+            </form>
+
+            <div class="auth-divider">
+                <span></span>
+                <p>NEW TO ECONEX?</p>
+                <span></span>
+            </div>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="register.html">Create an account</a>
+            </p>
+
+            <p class="auth-bottom-note">
+                🌱 Together, we can make a difference.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer class="auth-footer">
+        © 2026 EcoNex. Connect People. Coordinate Collection.
+    <div class="econex-social-links footer-social-links" data-social-links aria-label="EcoNex social media"></div>
+        </footer>
+
+    <script type="module" src="js/auth.js"></script>
+
+<script src="js/social-links.js"></script>
+</body>
+</html>

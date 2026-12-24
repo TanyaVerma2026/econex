@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report Illegal Dumping | EcoNex</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+</head>
+
+<body class="dashboard-page econex-redesign report-redesign">
+
+    <!-- Navigation -->
+    <header class="dashboard-header">
+        <a href="dashboard.html" class="econex-brand">
+            <span class="brand-icon">🌱</span>
+            <span>EcoNex</span>
+        </a>
+
+        <nav class="econex-nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="pickup.html">Request Pickup</a>
+            <a href="my-requests.html">My Requests</a>
+            <a href="report.html" class="active">Report Dumping</a>
+            <button id="logoutBtn" type="button">Logout</button>
+        </nav>
+    <div class="econex-social-links" data-social-links aria-label="EcoNex social media"></div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="report-main">
+
+        <!-- Hero -->
+        <section class="report-hero">
+
+            <div class="report-hero-content">
+                <span class="report-eyebrow">TAKE ACTION FOR YOUR COMMUNITY</span>
+
+                <h1>See waste dumped?<br>
+                    <span>Speak up for a cleaner neighbourhood.</span>
+                </h1>
+
+                <p>
+                    Help identify improper waste disposal in your area.
+                    Submit a report so it can be reviewed and followed up.
+                </p>
+
+                <div class="report-hero-note">
+                    <span>🌿</span>
+                    <span>Every responsible action makes a difference.</span>
+                </div>
+            </div>
+
+            <div class="report-hero-image">
+                <img
+                    src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15a?auto=format&fit=crop&w=1000&q=85"
+                    alt="Green environment and sustainable waste management">
+            </div>
+
+        </section>
+
+        <!-- Report Form Layout -->
+        <section class="report-layout">
+
+            <div class="report-intro">
+                <span class="report-section-label">COMMUNITY REPORT</span>
+
+                <h2>Report an<br>improper dumping site</h2>
+
+                <p>
+                    Share accurate details about the location and type of
+                    waste. Your report helps bring attention to the issue.
+                </p>
+
+                <div class="report-info-card">
+                    <span class="report-info-icon">📍</span>
+                    <div>
+                        <h3>Be location-specific</h3>
+                        <p>
+                            Mention the street, nearby landmark or area
+                            so the site can be identified.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="report-info-card">
+                    <span class="report-info-icon">♻️</span>
+                    <div>
+                        <h3>Choose the right category</h3>
+                        <p>
+                            Select the waste type that best describes
+                            what you observed.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="report-info-card">
+                    <span class="report-info-icon">🌱</span>
+                    <div>
+                        <h3>Help build awareness</h3>
+                        <p>
+                            Clear reports help the community understand
+                            and address local waste issues.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <form id="reportForm" class="report-form">
+
+                <div class="report-form-heading">
+                    <span>REPORT DETAILS</span>
+                    <h2>Tell us what you noticed</h2>
+                    <p>Fields marked with * are required.</p>
+                </div>
+
+                <!-- Location -->
+             <div class="report-field">
+    <label for="reportLocation">
+        Dumping Location <span>*</span>
+    </label>
+
+    <textarea
+        id="reportLocation"
+        required
+        minlength="8"
+        maxlength="300"
+        placeholder="Select the dumping location on the map or enter the address manually"
+    ></textarea>
+
+    <div class="location-action-row">
+        <button
+            type="button"
+            id="reportUseLocation"
+            class="location-button"
+        >
+            📍 Use my live location
+        </button>
+
+        <span
+            id="reportLocationStatus"
+            class="location-status"
+            aria-live="polite"
+        ></span>
+    </div>
+
+    <small>
+        Select the exact dumping location on the map.
+        You can manually correct the address.
+    </small>
+
+    <div
+        id="reportMap"
+        class="econex-location-map"
+    ></div>
+
+    <input type="hidden" id="reportLatitude">
+    <input type="hidden" id="reportLongitude">
+</div>
+
+                <!-- Waste Category -->
+                <div class="form-group">
+                    <label for="wasteCategory">
+                        Type of Waste <span>*</span>
+                    </label>
+
+                    <select id="wasteCategory" required>
+                        <option value="">Select waste category</option>
+                        <option value="Household Waste">Household Waste</option>
+                        <option value="Plastic Waste">Plastic Waste</option>
+                        <option value="Construction Waste">Construction Waste</option>
+                        <option value="Industrial Waste">Industrial Waste</option>
+                        <option value="Electronic Waste">Electronic Waste</option>
+                        <option value="Mixed Waste">Mixed Waste</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <!-- Preferred Pickup Date -->
+                <div class="form-group">
+                    <label for="reportPickupDate">
+                        Preferred Pickup Date <span>*</span>
+                    </label>
+
+                    <input
+                        type="date"
+                        id="reportPickupDate"
+                        required
+                    >
+
+                    <small>
+                        Select your preferred date for waste collection.
+                        The final schedule may depend on collector availability.
+                    </small>
+                </div>
+
+                <!-- Description -->
+                <div class="form-group">
+                    <label for="reportDescription">
+                        Describe the Problem <span>*</span>
+                    </label>
+
+                    <textarea
+                        id="reportDescription"
+                        placeholder="Describe the dumping site, approximate quantity of waste, and any other useful details"
+                        required
+                        maxlength="1500"
+                    ></textarea>
+
+                    <small>Provide enough detail to help someone understand the issue.</small>
+                </div>
+
+                <!-- Photo Upload -->
+                <div class="form-group">
+                    <label for="reportPhoto">
+                        Photograph
+                        <span class="coming-soon-label">REQUIRES STORAGE BILLING</span>
+                    </label>
+
+                    <div class="report-upload-box">
+                        <span class="upload-icon">📷</span>
+                        <strong>Photo evidence upload</strong>
+                        <p>Photo uploads are unavailable on the Firebase Spark plan. See project setup notes before enabling Storage.</p>
+
+                        <input
+                            type="file"
+                            id="reportPhoto"
+                            accept="image/*"
+                            disabled
+                        >
+                    </div>
+
+                    <p class="report-note">
+                        You can submit your report without a photograph.
+                    </p>
+                </div>
+
+                <!-- Submit -->
+                <button
+                    type="submit"
+                    id="submitReportBtn"
+                    class="report-button"
+                >
+                    Submit Community Report
+                    <span>→</span>
+                </button>
+
+                <p id="reportMessage" role="status" aria-live="polite"></p>
+
+                <p class="report-privacy-note">
+                    🌿 Please provide genuine and accurate information.
+                </p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="report-footer">
+        <div>
+            <h3>🌱 EcoNex</h3>
+            <p>Cleaner Streets. Smarter Communities.</p>
+        </div>
+
+        <p>© 2026 EcoNex. All rights reserved.</p>
+    <div class="econex-social-links footer-social-links" data-social-links aria-label="EcoNex social media"></div>
+        </footer>
+    
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script type="module" src="js/reports.js"></script>
+
+<script src="js/social-links.js"></script>
+</body>
+</html>

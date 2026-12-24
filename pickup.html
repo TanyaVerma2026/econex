@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f6e9">
+    <title>EcoNex | Waste Pickup Request</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+</head>
+
+<body class="dashboard-page econex-redesign pickup-redesign">
+
+    <!-- Header -->
+    <header class="dashboard-header">
+
+        <a class="econex-brand" href="dashboard.html">
+            <span class="brand-mark">🌿</span>
+            <span class="brand-copy">
+                <strong>EcoNex</strong>
+                <small>Small actions. Greener places.</small>
+            </span>
+        </a>
+
+        <nav class="econex-nav" aria-label="Main navigation">
+            <a href="dashboard.html">Dashboard</a>
+            <a class="active" href="pickup.html">Request Pickup</a>
+            <a href="my-requests.html">My Requests</a>
+            <button id="logoutBtn" type="button">Logout</button>
+        </nav>
+
+    <div class="econex-social-links" data-social-links aria-label="EcoNex social media"></div>
+    </header>
+
+    <main class="pickup-main">
+
+        <!-- Intro banner -->
+        <section class="pickup-hero">
+
+            <div class="pickup-hero-copy">
+                <span class="eyebrow">A CLEANER COMMUNITY STARTS WITH YOU</span>
+
+                <h1>Let's give waste<br>a <em>better destination.</em></h1>
+
+                <p>
+                    Have extra or uncollected waste? Submit a pickup request
+                    and help keep your neighbourhood clean and healthy.
+                </p>
+
+                <a href="my-requests.html" class="pickup-text-link">
+                    Track your existing requests <span>→</span>
+                </a>
+            </div>
+
+            <div class="pickup-hero-image"
+                 role="img"
+                 aria-label="Lush green forest landscape">
+                <div class="pickup-image-note">
+                    <span>LESS WASTE</span>
+                    <strong>More green.<br>More life.</strong>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Form area -->
+        <section class="pickup-content">
+
+            <div class="pickup-form-heading">
+                <span class="eyebrow">WASTE COLLECTION SERVICE</span>
+                <h2>Request a <em>pickup</em></h2>
+                <p>Share a few details so your collection request can be reviewed.</p>
+            </div>
+
+            <div class="pickup-layout">
+
+                <!-- Form -->
+                <div class="pickup-form-card">
+
+                    <div class="pickup-form-top">
+                        <span class="pickup-form-icon">♻</span>
+                        <div>
+                            <h3>Pickup details</h3>
+                            <p>Fields marked with * are required.</p>
+                        </div>
+                    </div>
+
+                    <form id="pickupForm">
+
+                       <div class="pickup-field">
+    <label for="address">Pickup Address <span>*</span></label>
+
+    <textarea
+        id="address"
+        required
+        placeholder="Your full address will appear here after selecting a map location"
+        minlength="8"
+        maxlength="300"
+        
+    ></textarea>
+
+    <div class="location-action-row">
+        <button type="button" id="pickupUseLocation" class="location-button">
+            📍 Use my live location
+        </button>
+        <span id="pickupLocationStatus" class="location-status" aria-live="polite"></span>
+    </div>
+
+    <small>Select your exact pickup point on the map. Your address will be filled automatically.</small>
+
+    <div id="pickupMap" class="econex-location-map"></div>
+
+    <input type="hidden" id="pickupLatitude">
+    <input type="hidden" id="pickupLongitude">
+</div>
+
+                        <div class="pickup-field">
+                            <label for="wasteType">Waste Type <span>*</span></label>
+                            <select id="wasteType" required>
+                                <option value="">Select waste type</option>
+                                <option value="Household Waste">Household Waste</option>
+                                <option value="Dry Waste">Dry Waste</option>
+                                <option value="Wet Waste">Wet Waste</option>
+                                <option value="Plastic Waste">Plastic Waste</option>
+                                <option value="Electronic Waste">Electronic Waste</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="pickup-field">
+                            <label for="description">Waste Description <span>*</span></label>
+                            <textarea
+                                id="description"
+                                required
+                                placeholder="Describe the waste type, approximate quantity and any helpful collection details"
+                                minlength="5" maxlength="500"
+                            ></textarea>
+                        </div>
+
+                        <div class="pickup-field">
+                            <label for="pickupDate">Preferred Pickup Date <span>*</span></label>
+                            <input type="date" id="pickupDate" required>
+                            <small>Your preferred date will be included in the request.</small>
+                        </div>
+
+                        <button type="submit" class="pickup-submit-btn">
+                            Submit Pickup Request <span>→</span>
+                        </button>
+
+                        <p id="pickupMessage" class="pickup-message" role="status" aria-live="polite"></p>
+
+                    </form>
+
+                </div>
+
+                <!-- Side information -->
+                <aside class="pickup-side">
+
+                    <div class="pickup-tip-card">
+                        <span class="tip-icon">🌱</span>
+                        <span class="eyebrow">A LITTLE PREPARATION</span>
+                        <h3>Help make collection easier.</h3>
+
+                        <ul>
+                            <li>Enter an accurate pickup address.</li>
+                            <li>Choose the closest matching waste category.</li>
+                            <li>Mention the approximate quantity.</li>
+                            <li>Select a preferred pickup date.</li>
+                        </ul>
+                    </div>
+
+                    <div class="pickup-help-card">
+                        <span class="eyebrow">YOUR CONTRIBUTION MATTERS</span>
+                        <h3>Cleaner streets begin with small actions.</h3>
+                        <p>
+                            Your request helps bring attention to waste
+                            that needs collection in your community.
+                        </p>
+                        <span class="help-decoration">❧</span>
+                    </div>
+
+                </aside>
+
+            </div>
+
+            <a class="pickup-back-link" href="dashboard.html">
+                ← Back to Dashboard
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="econex-footer">
+
+        <div class="footer-brand">
+            <span>🌿</span>
+            <strong>EcoNex</strong>
+            <p>Cleaner streets. Smarter communities.</p>
+        </div>
+
+        <div class="footer-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="pickup.html">Request Pickup</a>
+            <a href="report.html">Report Dumping</a>
+            <a href="index.html">Home</a>
+        </div>
+
+        <p class="footer-copy">
+            © 2026 EcoNex. Small actions can make a greener tomorrow.
+        </p>
+
+    <div class="econex-social-links footer-social-links" data-social-links aria-label="EcoNex social media"></div>
+        </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script type="module" src="js/pickup.js"></script>
+
+<script src="js/social-links.js"></script>
+</body>
+</html>
