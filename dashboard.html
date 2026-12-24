@@ -11,24 +11,47 @@
 
 <body class="dashboard-page econex-redesign">
 
-    <header class="dashboard-header">
-        <a class="econex-brand" href="dashboard.html" aria-label="EcoNex dashboard">
-            <span class="brand-mark" aria-hidden="true">🌿</span>
-            <span class="brand-copy">
-                <strong>EcoNex</strong>
-                <small>Small actions. Greener places.</small>
-            </span>
-        </a>
+   <header class="dashboard-header">
 
-        <nav class="econex-nav" aria-label="Main navigation">
-            <a class="active" href="dashboard.html">Dashboard</a>
-            <a href="pickup.html">Request Pickup</a>
-            <a href="report.html">Report Dumping</a>
-            <a href="my-requests.html">My Requests</a>
-            <button id="logoutBtn" type="button">Logout</button>
-        </nav>
-    <div class="econex-social-links" data-social-links aria-label="EcoNex social media"></div>
-    </header>
+    <a class="econex-brand" href="dashboard.html" aria-label="EcoNex dashboard">
+        <span class="brand-mark" aria-hidden="true">🌿</span>
+        <span class="brand-copy">
+            <strong>EcoNex</strong>
+            <small>Small actions. Greener places.</small>
+        </span>
+    </a>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+        type="button"
+        class="dashboard-menu-toggle"
+        id="dashboardMenuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="econexNav"
+    >
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="econex-nav" id="econexNav" aria-label="Main navigation">
+        <a class="active" href="dashboard.html">Dashboard</a>
+        <a href="pickup.html">Request Pickup</a>
+        <a href="my-requests.html">My Requests</a>
+        <a href="report.html">Report Dumping</a>
+        <a href="my-reports.html">My Reports</a>
+        <button id="logoutBtn" type="button">Logout</button>
+    </nav>
+
+    <div
+        class="econex-social-links"
+        data-social-links
+        aria-label="EcoNex social media"
+    ></div>
+
+</header>
 
     <main class="econex-main">
 
@@ -308,5 +331,6 @@
     <script type="module" src="js/dashboard.js"></script>
 
 <script src="js/social-links.js"></script>
+<script src="js/mobile-nav.js"></script>
 </body>
 </html>

@@ -668,6 +668,8 @@
     color: #78934e;
 }
 
+
+
 /* ================= RECENT ACTIVITY ================= */
 
 .econex-redesign .recent-activity.econex-recent {
@@ -692,6 +694,22 @@
     margin: 0;
 }
 
+.reports-hero-image {
+    width: 100%;
+    min-height: 280px;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.reports-hero-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 280px;
+    object-fit: cover;
+    object-position: center;
+}
 /* ================= FOOTER ================= */
 
 .econex-redesign .econex-footer {
@@ -918,7 +936,7 @@
     }
 
     .econex-action-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 14px;
     }
 
@@ -954,6 +972,95 @@
 
     .footer-copy {
         grid-column: auto;
+    }
+}
+/* =====================================
+   ECONEX DASHBOARD MOBILE NAVBAR
+===================================== */
+
+.dashboard-menu-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border: 1px solid #dce6d9;
+    border-radius: 10px;
+    background: #ffffff;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    z-index: 1002;
+}
+
+.dashboard-menu-toggle span {
+    width: 21px;
+    height: 2px;
+    border-radius: 3px;
+    background: #244d35;
+    transition: 0.3s ease;
+}
+
+.dashboard-menu-toggle.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.dashboard-menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.dashboard-menu-toggle.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 900px) {
+
+    .dashboard-header {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .dashboard-menu-toggle {
+        display: flex;
+        margin-left: auto;
+    }
+
+    .dashboard-header .econex-nav {
+        display: none;
+        position: static;
+        order: 3;
+        flex: 0 0 100%;
+        width: 100%;
+        box-sizing: border-box;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        margin-top: 14px;
+        padding: 16px;
+        background: #fffdf8;
+        border: 1px solid #e3eadf;
+        border-radius: 14px;
+        box-shadow: 0 10px 24px rgba(30, 55, 35, 0.10);
+    }
+
+    .dashboard-header .econex-nav.mobile-open {
+        display: flex;
+    }
+
+    .dashboard-header .econex-nav a,
+    .dashboard-header .econex-nav button {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        text-align: left;
+        padding: 12px 14px;
+    }
+
+    .dashboard-header > .econex-social-links {
+        display: none;
     }
 }
 
@@ -5987,6 +6094,54 @@
     }
 }
 
+/* =====================================
+   ECONEX AUTH NAVBAR RESPONSIVE FIX
+===================================== */
+
+.auth-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.auth-brand {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.auth-home-link {
+    margin-left: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+
+    .auth-navbar {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 18px;
+    }
+
+    .auth-brand {
+        font-size: 21px;
+    }
+
+    .auth-home-link {
+        justify-self: end;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .auth-navbar .econex-social-links {
+        display: none;
+    }
+}
 
 
 /* =====================================
@@ -6973,4 +7128,196 @@
 @media (max-width: 760px) {
     .admin-analytics-grid { grid-template-columns: 1fr; }
     .admin-analytics-panel { padding: 16px; }
+}
+
+
+/* latest nav bar */
+
+
+/* =====================================
+   ECONEX RESPONSIVE MOBILE NAVBAR
+===================================== */
+
+.landing-menu-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border: 1px solid #dce6d9;
+    border-radius: 10px;
+    background: #ffffff;
+    cursor: pointer;
+    z-index: 1002;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.landing-menu-toggle span {
+    display: block;
+    width: 21px;
+    height: 2px;
+    border-radius: 3px;
+    background: #244d35;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.landing-menu-toggle.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.landing-menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.landing-menu-toggle.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 900px) {
+
+    .landing-navbar {
+        position: relative;
+        flex-wrap: wrap;
+    }
+
+    .landing-menu-toggle {
+        display: flex;
+        margin-left: auto;
+    }
+
+    .landing-nav {
+    display: none;
+    position: static;
+    width: 100%;
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    margin-top: 12px;
+    padding: 18px;
+    background: #fffdf8;
+    border: 1px solid #e3eadf;
+    border-radius: 16px;
+    box-shadow: 0 12px 25px rgba(30, 55, 35, 0.12);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+
+    }
+
+    .landing-nav.mobile-open {
+        display: flex;
+    }
+
+    .landing-nav a {
+        display: block;
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 9px;
+    }
+
+    .landing-nav a:hover {
+        background: #edf3e9;
+    }
+
+    .landing-nav .landing-register {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: left;
+    margin: 5px 0;
+}
+
+.landing-nav .landing-login {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    margin-top: 5px;
+}
+
+    .landing-navbar > .econex-social-links {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .landing-navbar {
+        padding: 14px 16px;
+    }
+
+    .landing-brand {
+        font-size: 21px;
+    }
+}
+
+
+/* =====================================
+   ECONEX SOCIAL MEDIA ICONS
+===================================== */
+
+.econex-social-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.social-icon {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #ffffff !important;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.social-icon:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 12px rgba(0,0,0,0.18);
+}
+
+.social-instagram {
+    background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+}
+
+.social-facebook {
+    background: #1877F2;
+}
+
+.social-linkedin {
+    background: #0A66C2;
+    font-size: 14px;
+}
+
+.social-youtube {
+    background: #FF0000;
+}
+
+.social-x {
+    background: #111111;
+}
+
+.social-whatsapp {
+    background: #25D366;
+}
+
+/* Mobile icons */
+@media (max-width: 600px) {
+    .econex-social-links {
+        gap: 8px;
+    }
+
+    .social-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 15px;
+    }
 }

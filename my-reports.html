@@ -16,22 +16,42 @@
     <!-- Navigation -->
     <header class="dashboard-header">
 
-        <a href="dashboard.html" class="econex-brand">
-            <span class="brand-icon">🌱</span>
-            <span>EcoNex</span>
-        </a>
+    <a href="dashboard.html" class="econex-brand">
+        <span class="brand-icon">🌱</span>
+        <span>EcoNex</span>
+    </a>
 
-        <nav class="econex-nav">
-            <a href="dashboard.html">Dashboard</a>
-            <a href="pickup.html">Request Pickup</a>
-            <a href="my-requests.html">My Requests</a>
-            <a href="report.html">Report Dumping</a>
-            <a href="my-reports.html" class="active">My Reports</a>
-            <button id="logoutBtn" type="button">Logout</button>
-        </nav>
+    <!-- Mobile Menu Toggle -->
+    <button
+        type="button"
+        class="dashboard-menu-toggle"
+        id="dashboardMenuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="econexNav"
+    >
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
 
-    <div class="econex-social-links" data-social-links aria-label="EcoNex social media"></div>
-    </header>
+    <!-- Navigation -->
+    <nav class="econex-nav" id="econexNav">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="pickup.html">Request Pickup</a>
+        <a href="my-requests.html">My Requests</a>
+        <a href="report.html">Report Dumping</a>
+        <a href="my-reports.html" class="active">My Reports</a>
+        <button id="logoutBtn" type="button">Logout</button>
+    </nav>
+
+    <div
+        class="econex-social-links"
+        data-social-links
+        aria-label="EcoNex social media"
+    ></div>
+
+</header>
 
 
     <!-- Main Content -->
@@ -65,8 +85,9 @@
 
             <div class="reports-hero-image">
                 <img
-                    src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1000&q=85"
-                    alt="Green sustainable environment">
+                    src="https://images.unsplash.com/photo-1762805544291-cb128cf5ec80?q=80&w=827&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                    alt="Green sustainable environment"
+                >
             </div>
 
         </section>
@@ -124,14 +145,25 @@
 
 
     <!-- Footer -->
-    <footer class="reports-footer">
+    <!-- Footer -->
+    <footer class="econex-footer">
 
-        <div>
-            <h3>🌱 EcoNex</h3>
-            <p>Cleaner Streets. Smarter Communities.</p>
+        <div class="footer-brand">
+            <span>🌿</span>
+            <strong>EcoNex</strong>
+            <p>Cleaner streets. Smarter communities.</p>
         </div>
 
-        <p>© 2026 EcoNex. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="pickup.html">Request Pickup</a>
+            <a href="report.html">Report Dumping</a>
+            <a href="index.html">Home</a>
+        </div>
+
+        <p class="footer-copy">
+            © 2026 EcoNex. Small actions can make a greener tomorrow.
+        </p>
 
     <div class="econex-social-links footer-social-links" data-social-links aria-label="EcoNex social media"></div>
         </footer>
@@ -140,5 +172,6 @@
     <script type="module" src="js/my-reports.js"></script>
 
 <script src="js/social-links.js"></script>
+<script src="js/mobile-nav.js"></script>
 </body>
 </html>
